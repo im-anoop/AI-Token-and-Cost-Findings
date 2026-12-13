@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #f4f5f2;
+  --foreground: #1a2230;
+  --card: #ffffff;
+  --card-foreground: #1a2230;
+  --popover: #ffffff;
+  --popover-foreground: #1a2230;
+  --primary: #2540d9;
+  --primary-foreground: #ffffff;
+  --secondary: #eceee9;
+  --secondary-foreground: #1a2230;
+  --muted: #eceee9;
+  --muted-foreground: #5d6877;
+  --accent: #e7eaf7;
+  --accent-foreground: #1a2230;
+  --destructive: #c4342d;
+  --border: #dcdfd8;
+  --input: #cfd3cb;
+  --ring: #2540d9;
+
+  /* One color per kind of token, used everywhere a token count appears. */
+  --tok-input: #2540d9;
+  --tok-cached: #b57b00;
+  --tok-output: #0b8f72;
+  --tok-thinking: #7a4fd6;
+}
+
+.dark {
+  --background: #0f131a;
+  --foreground: #e8ecf2;
+  --card: #161b24;
+  --card-foreground: #e8ecf2;
+  --popover: #161b24;
+  --popover-foreground: #e8ecf2;
+  --primary: #7b90ff;
+  --primary-foreground: #0b1020;
+  --secondary: #1f2530;
+  --secondary-foreground: #e8ecf2;
+  --muted: #1f2530;
+  --muted-foreground: #9aa5b5;
+  --accent: #232a3a;
+  --accent-foreground: #e8ecf2;
+  --destructive: #f0706a;
+  --border: #272e3b;
+  --input: #323b4b;
+  --ring: #7b90ff;
+
+  --tok-input: #8195ff;
+  --tok-cached: #e5b53b;
+  --tok-output: #3cc7a3;
+  --tok-thinking: #ab8cff;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-tok-input: var(--tok-input);
+  --color-tok-cached: var(--tok-cached);
+  --color-tok-output: var(--tok-output);
+  --color-tok-thinking: var(--tok-thinking);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100%;
+    font-feature-settings: "tnum" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Blinking caret shown while a reply is streaming. */
+@keyframes caret {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+.streaming-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--primary);
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Stacked cost bar: widths glide when a new usage report lands. */
+.bar-seg {
+  transition: flex-grow 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-caret::after { animation: none; }
+  .bar-seg { transition: none; }
+}
+
+/* Slim scrollbars for the chat and ledger panes. */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
