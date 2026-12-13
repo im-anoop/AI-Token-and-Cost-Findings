@@ -1,4 +1,4 @@
-# Token Ledger
+# Token & Cost
 
 A chat that shows exactly what the current conversation costs. Every reply is priced from the
 token counts Gemini reports, and a live ledger keeps the running total.
